@@ -883,6 +883,158 @@
     color: var(--muted);
   }
 
+
+  /* === CERTIFICATES === */
+  #certificates { background: var(--bg); }
+
+  .cert-heading {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cert-heading span {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cert-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 720px);
+    gap: 24px;
+  }
+  .cert-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .cert-card:hover {
+    border-color: rgba(56,189,248,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+  .cert-img {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255,255,255,0.03);
+    cursor: pointer;
+  }
+  .cert-img img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .cert-body { padding: 28px; }
+  .cert-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+    border-radius: 100px;
+    color: var(--accent);
+    background: rgba(56,189,248,0.08);
+    border: 1px solid rgba(56,189,248,0.2);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .cert-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .cert-issuer {
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+  }
+  .cert-desc {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .cert-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .cert-stat {
+    padding: 12px 8px;
+    text-align: center;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .cert-stat b {
+    display: block;
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+  }
+  .cert-stat small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.65rem;
+  }
+  .cert-body .btn-primary {
+    margin-right: 8px;
+    cursor: pointer;
+  }
+  .cert-body .project-link { margin-top: 10px; }
+  .cert-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+  }
+  .cert-modal.open { display: flex; }
+  .cert-modal img {
+    display: block;
+    max-width: min(100%, 1100px);
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .cert-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
   /* === CONTACT === */
   #contact { background: var(--surface); }
 
@@ -1093,6 +1245,9 @@
     .about-img-wrap { max-width: 280px; margin: 0 auto; }
     .projects-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
+    .cert-card { grid-template-columns: 1fr; }
+    .cert-img { min-height: 200px; }
+    .cert-body { padding: 22px; }
     footer { padding: 24px; flex-direction: column; text-align: center; }
     .skills-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
   }
@@ -1504,6 +1659,100 @@
 
   </div>
 </section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="reveal">
+
+  <h2 class="cert-heading">My <span>Certificates</span></h2>
+
+  <p class="cert-sub">
+    Courses I have completed and the credentials I earned along the way.
+  </p>
+
+  <div class="cert-grid">
+
+    <article class="cert-card">
+
+      <a class="cert-img"
+         href="NPTEL.jpeg"
+         id="openCert"
+         aria-label="View NPTEL certificate full size">
+
+        <img src="NPTEL.jpeg"
+             alt="NPTEL Elite certificate for Introduction to Internet of Things awarded to Vipul Kumar Yadav">
+      </a>
+
+      <div class="cert-body">
+
+        <div class="cert-badge">NPTEL Elite</div>
+
+        <h3 class="cert-title">
+          Introduction to Internet of Things
+        </h3>
+
+        <div class="cert-issuer">
+          NPTEL Online Certification · IIT Kharagpur
+        </div>
+
+        <p class="cert-desc">
+          Completed the 12-week course (July–October 2026), funded by
+          the MoE, Govt. of India, and earned an Elite certificate.
+          The course covers IoT fundamentals, sensors, connectivity,
+          architecture and real-world applications.
+          Placed among 82,864 registered candidates, with 4 credits recommended.
+        </p>
+
+        <div class="cert-stats">
+
+          <div class="cert-stat">
+            <b>69%</b>
+            <small>Consolidated score</small>
+          </div>
+
+          <div class="cert-stat">
+            <b>24.22/25</b>
+            <small>Assignments</small>
+          </div>
+
+          <div class="cert-stat">
+            <b>44.25/75</b>
+            <small>Proctored exam</small>
+          </div>
+
+        </div>
+
+        <button class="btn-primary" id="openCert2" type="button">
+          View certificate <span>↗</span>
+        </button>
+
+        <a href="NPTEL.jpeg"
+           target="_blank"
+           rel="noopener"
+           class="project-link">
+          Open Certificate Image ↗
+        </a>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- CERTIFICATE PREVIEW MODAL -->
+<div class="cert-modal" id="certModal">
+
+  <button class="cert-modal-close" id="closeCert"
+          aria-label="Close certificate preview">
+    &times;
+  </button>
+
+  <img src="NPTEL.jpeg"
+       alt="NPTEL Introduction to Internet of Things Certificate">
+
+</div>
+
 <!-- CONTACT -->
 <section id="contact">
   <div class="section-label">05 — Contact</div>
@@ -1638,6 +1887,43 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll('.reveal, .stagger, .timeline-item, .skill-chip').forEach(el => observer.observe(el));
+
+// === CERTIFICATE PREVIEW ===
+const certModal = document.getElementById('certModal');
+const certImageLink = document.getElementById('openCert');
+const certOpenButton = document.getElementById('openCert2');
+const certCloseButton = document.getElementById('closeCert');
+
+function openCertificate(event) {
+  if (event) event.preventDefault();
+  if (certModal) {
+    certModal.classList.add('open');
+    certModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeCertificate() {
+  if (certModal) {
+    certModal.classList.remove('open');
+    certModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+}
+
+if (certImageLink) certImageLink.addEventListener('click', openCertificate);
+if (certOpenButton) certOpenButton.addEventListener('click', openCertificate);
+if (certCloseButton) certCloseButton.addEventListener('click', closeCertificate);
+
+if (certModal) {
+  certModal.addEventListener('click', event => {
+    if (event.target === certModal) closeCertificate();
+  });
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeCertificate();
+});
 
 // === FORM SUBMIT ===
 function handleFormSubmit(btn) {
